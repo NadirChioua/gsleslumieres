@@ -18,7 +18,7 @@ export function organizationSchema() {
     '@type': ['EducationalOrganization', 'School', 'LocalBusiness'],
     '@id': ORG_ID,
     name: SCHOOL.name,
-    alternateName: [SCHOOL.nameAr, SCHOOL.shortName, 'GS Les Lumières'],
+    alternateName: [SCHOOL.nameAr, 'مدرسة الأنوار', SCHOOL.shortName, 'GS Les Lumières', 'Les Lumières Tanger', 'École Les Lumières'],
     description:
       'École privée trilingue à Tanger, Maroc. De la maternelle au lycée. Fondée en 2004. Méthode de Singapour, Cambridge English, activités parascolaires.',
     url: `${SITE_URL}/`,

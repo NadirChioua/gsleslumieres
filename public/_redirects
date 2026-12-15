@@ -17,3 +17,9 @@
 /les-tice                           /pourquoi-les-lumieres/        301
 /evenement-programme                /actualites/                   301
 /calendrier-vacances                /actualites/                   301
+/author/*                           /                              301
+/tag/*                              /actualites/                   301
+/category/*                         /actualites/                   301
+/event                              /actualites/                   301
+/event/*                            /actualites/                   301
+/type/*                             /galerie/                      301
