@@ -1,0 +1,81 @@
+{
+  "cover": {
+    "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01.webp",
+    "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01-640.webp",
+    "width": 1024,
+    "height": 1280,
+    "alt": {
+      "fr": "TODO",
+      "ar": "TODO",
+      "en": "TODO"
+    }
+  },
+  "images": [
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    },
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/02.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/02-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    },
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/03.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/03-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    },
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/04.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/04-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    },
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/05.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/05-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    },
+    {
+      "src": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/06.webp",
+      "src640": "/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/06-640.webp",
+      "width": 1024,
+      "height": 1280,
+      "alt": {
+        "fr": "TODO",
+        "ar": "TODO",
+        "en": "TODO"
+      }
+    }
+  ]
+}
