@@ -5,13 +5,17 @@ Every Reel or Carousel the school publishes on Instagram becomes an article page
 Trigger: Nadir says the post is live and sends the link (+ the media files or a Drive folder,
 because Instagram can't be read from the cloud and the school account isn't connected to any tool).
 
-## Getting the media
-- **Preferred, once the Apify connector is connected** (through the connector only, never an API key from chat,
-  files or memory): actor `apify/instagram-scraper` (or instagram-post-scraper / instagram-reel-scraper) on the
-  school's own account, newest first. Items give type (Video / Sidecar / Image), shortCode, url, caption, hashtags,
-  timestamp, displayUrl, videoUrl, childPosts (one per slide). Download the media at once (CDN links expire within
-  hours) into a folder named by shortCode, then run step 2.
-- **Until then:** Nadir sends the post link + the original files (or a Drive folder).
+## Getting the media (automatic)
+1. Apify connector (never an API key): `apify/instagram-scraper`, `directUrls: ["https://www.instagram.com/gs.leslumiers/"]`,
+   `resultsType: "posts"`, `resultsLimit: 5-8` (≈ $0.003 per post on the free tier). Check `ownerUsername` = gs.leslumiers.
+2. For each new Reel / Carousel, write `content/instagram-import/<shortCode>.json`:
+   carousel → `images` = every `childPosts[].displayUrl` in order; reel → `video` = videoUrl, `poster` = displayUrl,
+   `mute: true` when `musicInfo.uses_original_audio` is false (Instagram library music is licensed for Instagram only).
+3. Push to a preview branch (never main). `.github/workflows/instagram-media.yml` downloads from Instagram's CDN
+   (links expire in a few days), converts (WebP 1080/640, 720p MP4, metadata stripped), commits the files and
+   `<shortCode>.media.json` (the `cover` / `images` / `video` fields) back to the branch.
+4. Pull, look at the slides / a frame sheet of the reel, then fill `src/content/instagram-posts.ts`.
+- Fallback: Nadir sends the post link + files (or a Drive folder); run `scripts/add-instagram-post.mjs` by hand.
 
 ## Understanding the post (before writing)
 - Caption first. Reels: transcribe the audio (whisper) and look at a few key frames.

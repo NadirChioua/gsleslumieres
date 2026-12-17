@@ -3,8 +3,6 @@
 // becomes an article page at /actualites/<slug>/ (FR), /ar/…, /en/….
 // How to add a post: docs/INSTAGRAM-TO-SITE.md
 // ═══════════════════════════════════════════════════════════════
-import { SCHOOL_MEDIA } from '@/lib/media';
-import { SCHOOL_IMAGES } from '@/lib/school-images';
 
 export type Lang = 'fr' | 'ar' | 'en';
 export type L10n<T = string> = Record<Lang, T>;
@@ -50,223 +48,409 @@ export interface InstagramPost {
 }
 
 export const INSTAGRAM_POSTS: InstagramPost[] = [
-  // DEMO (draft): built only from media already on the site, to test the template on a preview.
-  // Delete it when the first real Instagram post is added.
+  // ── Reel Dg75IMLgZfh (2026-12-14) — media prepared by .github/workflows/instagram-media.yml.
+  // Audio removed on the site: the reel uses Instagram library music (licence covers Instagram only).
   {
-    slug: 'sport-a-l-ecole-les-lumieres-tanger',
-    date: '2026-12-17',
+    slug: 'sortie-en-foret-ecole-les-lumieres-tanger',
+    date: '2026-12-14',
     type: 'reel',
     draft: true,
+    instagramUrl: 'https://www.instagram.com/p/Dg75IMLgZfh/',
     cover: {
-      src: SCHOOL_IMAGES.activities.sport,
-      width: 1280,
-      height: 960,
+      src: '/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster.webp',
+      src640: '/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster-640.webp',
+      width: 1080,
+      height: 1920,
       alt: {
-        fr: "Élèves pendant une activité sportive encadrée au Groupe Scolaire Les Lumières à Tanger",
-        ar: 'تلاميذ خلال نشاط رياضي مؤطَّر في مجموعة مدارس الأنوار بطنجة',
-        en: 'Pupils during a supervised sports activity at Groupe Scolaire Les Lumières in Tangier',
+        fr: 'Élèves du Groupe Scolaire Les Lumières en casquette rouge pendant une sortie en forêt près de Tanger',
+        ar: 'تلاميذ مجموعة مدارس الأنوار بقبعات حمراء خلال رحلة إلى الغابة قرب طنجة',
+        en: 'Les Lumières pupils in red caps during a forest outing near Tangier',
       },
     },
-    video: { src: SCHOOL_MEDIA.sport.src, poster: SCHOOL_IMAGES.activities.sport, width: 1280, height: 720, durationSec: 30 },
+    video: {
+      src: '/video/optimized/post-sortie-en-foret-ecole-les-lumieres-tanger.mp4',
+      poster: '/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster.webp',
+      width: 720,
+      height: 1280,
+      durationSec: 18,
+    },
     related: [
       { path: '/activites-parascolaires', label: { fr: 'Activités parascolaires', ar: 'الأنشطة الموازية', en: 'Extracurricular activities' } },
       { path: '/primaire-prive-tanger', label: { fr: 'Primaire privé à Tanger', ar: 'الابتدائي الخصوصي بطنجة', en: 'Private primary school in Tangier' } },
       { path: '/inscription-ecole-tanger', label: { fr: 'Inscriptions 2026-2027', ar: 'التسجيل 2026-2027', en: 'Admissions 2026-2027' } },
     ],
-    keywords: ['sport école Tanger', 'activités sportives école privée Tanger'],
+    keywords: ['sortie scolaire forêt Tanger', 'sortie scolaire école privée Tanger', 'رحلة مدرسية طنجة'],
     text: {
       fr: {
-        title: 'Le sport à l’école Les Lumières Tanger (vidéo)',
+        title: 'Sortie en forêt de l’école Les Lumières à Tanger',
         description:
-          'En vidéo : une séance de sport encadrée au Groupe Scolaire Les Lumières, école privée trilingue à Tanger. Discipline, énergie et esprit d’équipe.',
-        h1: 'Le sport à l’école Les Lumières : une séance en vidéo',
+          'En vidéo : les élèves du Groupe Scolaire Les Lumières en sortie en forêt près de Tanger. Marche, course et souvenirs partagés avec l’équipe pédagogique.',
+        h1: 'Une aventure en forêt pour les élèves des Lumières',
         intro:
-          'Au Groupe Scolaire Les Lumières, école privée trilingue à Tanger, le sport fait partie du quotidien des élèves. Cette courte vidéo montre une séance encadrée dans l’enceinte de l’école.',
+          'Le 14 décembre 2026, les élèves du Groupe Scolaire Les Lumières, école privée trilingue à Tanger, ont passé une journée en forêt. Casquettes rouges de l’école sur la tête, ils ont marché sous les pins, se sont lancés dans une course et ont partagé de beaux moments entre amis. La vidéo publiée sur Instagram en montre les meilleurs instants.',
         sections: [
           {
-            h2: 'Pourquoi le sport est-il important à l’école ?',
+            h2: 'Qu’ont fait les élèves pendant la sortie en forêt ?',
             body: [
-              'Bouger chaque semaine aide les enfants à mieux se concentrer en classe, à gérer leur énergie et à prendre confiance en eux. Les séances sont pensées pour chaque âge, de la maternelle au lycée.',
-              'Le sport apprend aussi des règles simples : écouter, attendre son tour, encourager ses camarades et accepter de perdre comme de gagner.',
+              'La journée a commencé par une longue marche en groupe sur les sentiers, entre les arbres. Les élèves ont ensuite participé à une course organisée par l’équipe pédagogique, avec un parcours balisé. Rires, encouragements et esprit d’équipe : la vidéo montre une journée active, passée entièrement en plein air.',
             ],
           },
           {
-            h2: 'Comment les séances sont-elles encadrées ?',
+            h2: 'Pourquoi organiser des sorties en plein air ?',
             body: [
-              'Les activités se déroulent dans l’établissement, sous la responsabilité de l’équipe pédagogique. Les parents savent où se trouvent leurs enfants et qui les accompagne.',
-              'Chaque année, le cross-country de l’école réunit les élèves autour de l’esprit sportif et du dépassement de soi.',
+              'Sortir de la classe permet aux enfants de bouger, de respirer et d’observer la nature autrement qu’à travers un livre. Une sortie apprend aussi à vivre en groupe : suivre les consignes, rester ensemble, attendre les autres et encourager ses camarades pendant une course.',
+              'Ces moments renforcent les liens entre élèves et avec les enseignants, et laissent des souvenirs qui comptent dans une année scolaire.',
             ],
           },
           {
-            h2: 'Quelles autres activités les élèves pratiquent-ils ?',
+            h2: 'Comment les élèves sont-ils encadrés pendant une sortie ?',
             body: [
-              'Le sport s’ajoute au théâtre, à la musique, aux arts et aux sorties scolaires. Chaque élève peut ainsi trouver l’activité où il s’épanouit le plus.',
+              'Les sorties sont préparées et accompagnées par l’équipe pédagogique de l’école. Les élèves portent la casquette rouge des Lumières, ce qui permet de repérer le groupe facilement. L’école remercie son équipe pour cette belle journée.',
+            ],
+          },
+          {
+            h2: 'Quelles autres sorties l’école organise-t-elle ?',
+            body: [
+              'Chaque année, Les Lumières organise trois sorties : une régionale, une nationale et une internationale. Elles s’ajoutent aux activités parascolaires : sport, théâtre, musique et arts.',
             ],
           },
         ],
         faq: [
           {
-            question: 'Le sport fait-il partie du programme aux Lumières ?',
-            answer:
-              'Oui. Des séances encadrées ont lieu au sein de l’école, et un cross-country est organisé chaque année.',
+            question: 'Les sorties scolaires sont-elles encadrées aux Lumières ?',
+            answer: 'Oui. Chaque sortie est préparée et accompagnée par l’équipe pédagogique de l’école.',
+          },
+          {
+            question: 'Combien de sorties l’école organise-t-elle par an ?',
+            answer: 'Trois sorties par an : une régionale, une nationale et une internationale.',
           },
           {
             question: 'Où se trouve le Groupe Scolaire Les Lumières ?',
-            answer: 'L’école se trouve à Tanger, au quartier Val Fleuri. Les inscriptions 2026-2027 sont ouvertes.',
+            answer: 'À Tanger, au quartier Val Fleuri. Les inscriptions 2026-2027 sont ouvertes.',
           },
         ],
       },
       ar: {
-        title: 'الرياضة في مدرسة الأنوار بطنجة (فيديو)',
+        title: 'رحلة مدرسة الأنوار إلى الغابة بطنجة (فيديو)',
         description:
-          'بالفيديو: حصة رياضية مؤطَّرة في مجموعة مدارس الأنوار، مدرسة خصوصية ثلاثية اللغة بطنجة. انضباط وحيوية وروح الفريق.',
-        h1: 'الرياضة في مدرسة الأنوار: حصة بالفيديو',
+          'بالفيديو: تلاميذ مجموعة مدارس الأنوار في رحلة إلى الغابة قرب طنجة. مشي بين الأشجار وسباق وذكريات مع الفريق التربوي.',
+        h1: 'مغامرة في الغابة لتلاميذ مدرسة الأنوار',
         intro:
-          'في مجموعة مدارس الأنوار، المدرسة الخصوصية الثلاثية اللغة بطنجة، الرياضة جزء من يوم التلميذ. يعرض هذا الفيديو القصير حصة رياضية مؤطَّرة داخل المدرسة.',
+          'يوم 14 دجنبر 2026، قضى تلاميذ مجموعة مدارس الأنوار، المدرسة الخصوصية الثلاثية اللغة بطنجة، يوماً في الغابة. بقبعات المدرسة الحمراء، مشوا بين أشجار الصنوبر وشاركوا في سباق وتقاسموا لحظات جميلة مع أصدقائهم. يعرض الفيديو المنشور على إنستغرام أجمل لحظات هذا اليوم.',
         sections: [
           {
-            h2: 'لماذا الرياضة مهمة في المدرسة؟',
+            h2: 'ماذا فعل التلاميذ خلال رحلة الغابة؟',
             body: [
-              'الحركة كل أسبوع تساعد الأطفال على التركيز في القسم وتنظيم طاقتهم وبناء ثقتهم بأنفسهم. الحصص مصمَّمة لكل سن، من التعليم الأولي إلى الثانوي.',
-              'وتعلّم الرياضة قواعد بسيطة: الإنصات، وانتظار الدور، وتشجيع الزملاء، وتقبّل الخسارة كما الفوز.',
+              'بدأ اليوم بمشي جماعي طويل في مسالك الغابة بين الأشجار. ثم شارك التلاميذ في سباق نظّمه الفريق التربوي على مسار محدَّد. ضحك وتشجيع وروح فريق: يُظهر الفيديو يوماً نشيطاً قضاه التلاميذ كله في الهواء الطلق.',
             ],
           },
           {
-            h2: 'كيف تُؤطَّر الحصص الرياضية؟',
+            h2: 'لماذا تنظّم المدرسة خرجات في الهواء الطلق؟',
             body: [
-              'تجري الأنشطة داخل المؤسسة وتحت مسؤولية الفريق التربوي، فيعرف الآباء أين أبناؤهم ومن يرافقهم.',
-              'وكل سنة يجمع العدْو الريفي للمدرسة التلاميذَ حول الروح الرياضية وتجاوز الذات.',
+              'الخروج من القسم يتيح للأطفال الحركة والتنفس واكتشاف الطبيعة بطريقة مختلفة عن الكتاب. وتعلّمهم الخرجة أيضاً العيش في مجموعة: اتباع التعليمات، والبقاء معاً، وانتظار الآخرين، وتشجيع الزملاء أثناء السباق.',
+              'تقوّي هذه اللحظات الروابط بين التلاميذ ومع أساتذتهم، وتترك ذكريات لا تُنسى في السنة الدراسية.',
             ],
           },
           {
-            h2: 'ما الأنشطة الأخرى التي يمارسها التلاميذ؟',
-            body: ['تنضاف الرياضة إلى المسرح والموسيقى والفنون والخرجات المدرسية، ليجد كل تلميذ النشاط الذي يتألق فيه.'],
+            h2: 'كيف يُؤطَّر التلاميذ خلال الخرجة؟',
+            body: [
+              'يُحضّر الفريق التربوي للمدرسة كل خرجة ويرافق التلاميذ طوالها. ويرتدي التلاميذ قبعة الأنوار الحمراء، فيسهل التعرّف على المجموعة. وتشكر المدرسة فريقها التربوي على هذا اليوم الجميل.',
+            ],
+          },
+          {
+            h2: 'ما الخرجات الأخرى التي تنظّمها المدرسة؟',
+            body: [
+              'تنظّم مدرسة الأنوار كل سنة ثلاث خرجات: جهوية ووطنية ودولية، إلى جانب الأنشطة الموازية من رياضة ومسرح وموسيقى وفنون.',
+            ],
           },
         ],
         faq: [
           {
-            question: 'هل الرياضة جزء من البرنامج في مدرسة الأنوار؟',
-            answer: 'نعم. تُنظَّم حصص مؤطَّرة داخل المدرسة، وعدْو ريفي كل سنة.',
+            question: 'هل الخرجات المدرسية مؤطَّرة في مدرسة الأنوار؟',
+            answer: 'نعم. يُحضّر الفريق التربوي كل خرجة ويرافق التلاميذ طوالها.',
+          },
+          {
+            question: 'كم خرجة تنظّمها المدرسة في السنة؟',
+            answer: 'ثلاث خرجات في السنة: جهوية ووطنية ودولية.',
           },
           {
             question: 'أين توجد مجموعة مدارس الأنوار؟',
-            answer: 'توجد المدرسة في طنجة، بحي فال فلوري. التسجيل للموسم 2026-2027 مفتوح.',
+            answer: 'في طنجة، بحي فال فلوري. التسجيل للموسم 2026-2027 مفتوح.',
           },
         ],
       },
       en: {
-        title: 'Sport at Les Lumières school, Tangier (video)',
+        title: 'Les Lumières school forest outing, Tangier (video)',
         description:
-          'Video: a supervised sports session at Groupe Scolaire Les Lumières, a trilingual private school in Tangier. Discipline, energy and team spirit.',
-        h1: 'Sport at Les Lumières: a session on video',
+          'Video: pupils of Groupe Scolaire Les Lumières on a forest outing near Tangier. A walk under the trees, a race and memories shared with their teachers.',
+        h1: 'A forest adventure for Les Lumières pupils',
         intro:
-          'At Groupe Scolaire Les Lumières, a trilingual private school in Tangier, sport is part of pupils’ everyday life. This short video shows a supervised session inside the school.',
+          'On 14 December 2026, pupils of Groupe Scolaire Les Lumières, a trilingual private school in Tangier, spent a day in the forest. Wearing the school’s red caps, they walked under the pines, took part in a race and shared good times with friends. The video posted on Instagram shows the best moments.',
         sections: [
           {
-            h2: 'Why does sport matter at school?',
+            h2: 'What did pupils do on the forest outing?',
             body: [
-              'Moving every week helps children focus in class, manage their energy and build confidence. Sessions are designed for each age, from kindergarten to high school.',
-              'Sport also teaches simple rules: listen, wait your turn, cheer on classmates, and accept losing as well as winning.',
+              'The day began with a long group walk along the forest paths. Pupils then took part in a race set up by the teaching team on a marked course. Laughter, cheering and team spirit: the video shows an active day spent entirely outdoors.',
             ],
           },
           {
-            h2: 'How are the sessions supervised?',
+            h2: 'Why organise outdoor trips?',
             body: [
-              'Activities take place on the school grounds, under the responsibility of the teaching team, so parents know where their children are and who is with them.',
-              'Every year, the school cross-country run brings pupils together around team spirit and pushing their limits.',
+              'Leaving the classroom lets children move, breathe fresh air and discover nature beyond the textbook. A trip also teaches group life: following instructions, staying together, waiting for others and cheering on classmates during a race.',
+              'These moments strengthen bonds between pupils and with their teachers, and leave memories that matter in a school year.',
             ],
           },
           {
-            h2: 'What other activities do pupils take part in?',
-            body: ['Sport sits alongside theatre, music, arts and school trips, so every pupil can find the activity where they shine.'],
+            h2: 'How are pupils supervised on a trip?',
+            body: [
+              'Each trip is prepared and accompanied by the school’s teaching team. Pupils wear the red Les Lumières cap, which makes the group easy to spot. The school thanks its team for this lovely day.',
+            ],
+          },
+          {
+            h2: 'What other trips does the school organise?',
+            body: [
+              'Every year, Les Lumières organises three trips: a regional, a national and an international one, alongside extracurricular activities such as sport, theatre, music and arts.',
+            ],
           },
         ],
         faq: [
           {
-            question: 'Is sport part of the programme at Les Lumières?',
-            answer: 'Yes. Supervised sessions take place at school, and a cross-country run is held every year.',
+            question: 'Are school trips supervised at Les Lumières?',
+            answer: 'Yes. Each trip is prepared and accompanied by the school’s teaching team.',
+          },
+          {
+            question: 'How many trips does the school organise each year?',
+            answer: 'Three trips a year: a regional, a national and an international one.',
           },
           {
             question: 'Where is Groupe Scolaire Les Lumières?',
-            answer: 'The school is in Tangier, in the Val Fleuri district. Admissions for 2026-2027 are open.',
+            answer: 'In Tangier, in the Val Fleuri district. Admissions for 2026-2027 are open.',
           },
         ],
       },
     },
   },
-  // DEMO carousel (draft), from photos already on the site. Delete with the demo above.
+  // ── Carousel Dg3LEnYgDDp (2026-12-12), 6 slides — media prepared by the workflow.
   {
-    slug: 'sortie-scolaire-les-lumieres-tanger-en-images',
-    date: '2026-12-16',
+    slug: 'sortie-au-parc-ecole-les-lumieres-tanger',
+    date: '2026-12-12',
     type: 'carousel',
     draft: true,
+    instagramUrl: 'https://www.instagram.com/p/Dg3LEnYgDDp/',
     cover: {
-      src: SCHOOL_IMAGES.activities.trip1,
-      width: 1280,
-      height: 576,
-      alt: { fr: 'Élèves des Lumières en sortie scolaire', ar: 'تلاميذ الأنوار في خرجة مدرسية', en: 'Les Lumières pupils on a school trip' },
+      src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01.webp',
+      src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01-640.webp',
+      width: 1024,
+      height: 1280,
+      alt: {
+        fr: 'Enfants des Lumières en pique-nique sur l’herbe d’un parc à Tanger, casquettes rouges et sacs colorés',
+        ar: 'أطفال مدرسة الأنوار في نزهة على عشب حديقة بطنجة، بقبعات حمراء وحقائب ملوّنة',
+        en: 'Les Lumières children picnicking on the grass of a park in Tangier, in red caps with colourful bags',
+      },
     },
     images: [
-      { src: SCHOOL_IMAGES.activities.trip1, width: 1280, height: 576, alt: { fr: 'Élèves des Lumières en sortie scolaire', ar: 'تلاميذ الأنوار في خرجة مدرسية', en: 'Les Lumières pupils on a school trip' } },
-      { src: SCHOOL_IMAGES.activities.trip2, width: 1600, height: 720, alt: { fr: 'Groupe d’élèves pendant une sortie des Lumières', ar: 'مجموعة من التلاميذ خلال خرجة للأنوار', en: 'A group of pupils during a Les Lumières trip' } },
-      { src: SCHOOL_IMAGES.activities.trip3, width: 1280, height: 576, alt: { fr: 'Découverte en plein air pendant une sortie scolaire', ar: 'اكتشاف في الهواء الطلق خلال خرجة مدرسية', en: 'Outdoor discovery during a school trip' } },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'Une journée de joie sous le soleil : les enfants des Lumières assis sur l’herbe du parc',
+          ar: 'يوم من المرح تحت الشمس: أطفال الأنوار جالسون على عشب الحديقة',
+          en: 'A fun day in the sun: Les Lumières children sitting on the park lawn',
+        },
+      },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/02.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/02-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'Collation sur l’herbe : des enfants des Lumières sourient avec leur goûter',
+          ar: 'وجبة خفيفة على العشب: أطفال الأنوار يبتسمون مع لمجتهم',
+          en: 'Snack on the grass: Les Lumières children smiling with their snacks',
+        },
+      },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/03.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/03-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'L’heure du jeu : un enfant sur une balançoire et un autre sur un jeu à ressort',
+          ar: 'وقت اللعب: طفل على الأرجوحة وآخر على لعبة نابضية',
+          en: 'Playtime: a child on a swing and another on a spring rider',
+        },
+      },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/04.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/04-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'Aventures à bord du bateau : des enfants jouent sur l’aire de jeux en forme de navire',
+          ar: 'مغامرات على متن السفينة: أطفال يلعبون في ملعب على شكل سفينة',
+          en: 'Adventures on board the ship: children playing on a ship-shaped playground',
+        },
+      },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/05.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/05-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'Souvenirs inoubliables : mosaïque de photos de la sortie au parc',
+          ar: 'ذكريات لا تُنسى: مجموعة صور من النزهة في الحديقة',
+          en: 'Unforgettable memories: a collage of photos from the park outing',
+        },
+      },
+      {
+        src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/06.webp',
+        src640: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/06-640.webp',
+        width: 1024,
+        height: 1280,
+        alt: {
+          fr: 'Merci à notre équipe pédagogique pour cette belle journée avec nos enfants',
+          ar: 'شكراً لفريقنا التربوي على هذا اليوم الجميل مع أطفالنا',
+          en: 'Thank you to our teaching team for this lovely day with our children',
+        },
+      },
     ],
     related: [
+      { path: '/maternelle-tanger', label: { fr: 'Maternelle à Tanger', ar: 'التعليم الأولي بطنجة', en: 'Kindergarten in Tangier' } },
       { path: '/activites-parascolaires', label: { fr: 'Activités parascolaires', ar: 'الأنشطة الموازية', en: 'Extracurricular activities' } },
       { path: '/inscription-ecole-tanger', label: { fr: 'Inscriptions 2026-2027', ar: 'التسجيل 2026-2027', en: 'Admissions 2026-2027' } },
     ],
-    keywords: ['sortie scolaire Tanger', 'voyage scolaire école privée Tanger'],
+    keywords: ['sortie au parc école Tanger', 'pique-nique école privée Tanger', 'نزهة مدرسية طنجة'],
     text: {
       fr: {
-        title: 'Sortie scolaire des Lumières en images | Tanger',
-        description: 'En images : une sortie scolaire des élèves du Groupe Scolaire Les Lumières, école privée trilingue à Tanger. Trois sorties sont organisées chaque année.',
-        h1: 'Sortie scolaire des Lumières : les souvenirs en images',
-        intro: 'Découvrir, apprendre et partager hors de la classe : voici quelques images d’une sortie scolaire des élèves du Groupe Scolaire Les Lumières à Tanger.',
+        title: 'Sortie au parc des enfants des Lumières | Tanger',
+        description:
+          'En images : pique-nique, balançoires et aventures sur le bateau de l’aire de jeux pour les enfants du Groupe Scolaire Les Lumières à Tanger.',
+        h1: 'Une journée au parc pour les enfants des Lumières',
+        intro:
+          'Le 12 décembre 2026, les enfants du Groupe Scolaire Les Lumières, école privée trilingue à Tanger, ont passé une journée au parc. Au programme : jeux en plein air, collation sur l’herbe et aventures à bord du bateau de l’aire de jeux. Les six images publiées sur Instagram racontent cette belle journée.',
         sections: [
           {
-            h2: 'Combien de sorties scolaires l’école organise-t-elle ?',
-            body: ['Les Lumières organise trois sorties par an : une régionale, une nationale et une internationale. Chaque sortie permet aux élèves de découvrir un lieu, d’apprendre autrement et de créer des souvenirs avec leurs camarades et leurs enseignants.'],
+            h2: 'Comment s’est passée la journée au parc ?',
+            body: [
+              'Sous un beau soleil d’hiver, les enfants se sont installés sur des nattes, sur l’herbe, avec leurs sacs et leurs casquettes rouges. Ils ont partagé une collation entre amis, puis sont partis jouer : balançoires, jeux à ressort et, surtout, le grand bateau de l’aire de jeux, où chacun a pu jouer au capitaine.',
+            ],
           },
           {
-            h2: 'Qu’apportent les sorties aux élèves ?',
-            body: ['Une sortie complète ce qui est vu en classe. Les élèves observent, posent des questions et apprennent à vivre en groupe, dans le respect des règles et des autres.'],
+            h2: 'Qu’apprennent les enfants pendant une sortie au parc ?',
+            body: [
+              'Pour les plus jeunes, le jeu libre en plein air développe l’équilibre, la coordination et la confiance en soi. Partager un goûter sur l’herbe apprend aussi à attendre son tour, à ranger ses affaires et à prendre soin des autres.',
+              'Ces sorties prolongent ce que les enfants vivent en classe, à travers le mouvement, la découverte et le plaisir d’être ensemble.',
+            ],
+          },
+          {
+            h2: 'Qui accompagne les enfants pendant la sortie ?',
+            body: [
+              'Les enfants sont accompagnés par l’équipe pédagogique de l’école tout au long de la journée. La casquette rouge des Lumières aide à repérer chaque enfant du groupe. L’école remercie son équipe pour ce beau moment.',
+            ],
           },
         ],
-        faq: [{ question: 'Les sorties font-elles partie de la vie scolaire aux Lumières ?', answer: 'Oui, trois sorties sont organisées chaque année : régionale, nationale et internationale.' }],
+        faq: [
+          {
+            question: 'L’école organise-t-elle des sorties pour les plus petits ?',
+            answer: 'Oui. Les enfants profitent de sorties en plein air comme cette journée au parc, encadrées par l’équipe pédagogique.',
+          },
+          {
+            question: 'Combien de sorties l’école organise-t-elle par an ?',
+            answer: 'Trois sorties par an : une régionale, une nationale et une internationale, en plus des sorties de proximité.',
+          },
+          {
+            question: 'Comment inscrire mon enfant aux Lumières ?',
+            answer: 'Les inscriptions 2026-2027 sont ouvertes. Toutes les étapes sont sur la page Inscriptions du site.',
+          },
+        ],
       },
       ar: {
-        title: 'خرجة مدرسية لمدرسة الأنوار بالصور | طنجة',
-        description: 'بالصور: خرجة مدرسية لتلاميذ مجموعة مدارس الأنوار، مدرسة خصوصية ثلاثية اللغة بطنجة. ثلاث خرجات تُنظَّم كل سنة.',
-        h1: 'خرجة مدرسية للأنوار: ذكريات بالصور',
-        intro: 'الاكتشاف والتعلّم والمشاركة خارج القسم: هذه بعض صور خرجة مدرسية لتلاميذ مجموعة مدارس الأنوار بطنجة.',
+        title: 'نزهة أطفال مدرسة الأنوار في الحديقة | طنجة',
+        description:
+          'بالصور: نزهة ووجبة خفيفة على العشب وأرجوحات ومغامرات على سفينة الملعب لأطفال مجموعة مدارس الأنوار بطنجة.',
+        h1: 'يوم في الحديقة لأطفال مدرسة الأنوار',
+        intro:
+          'يوم 12 دجنبر 2026، قضى أطفال مجموعة مدارس الأنوار، المدرسة الخصوصية الثلاثية اللغة بطنجة، يوماً في الحديقة: لعب في الهواء الطلق، ووجبة خفيفة على العشب، ومغامرات على متن سفينة الملعب. تحكي الصور الست المنشورة على إنستغرام هذا اليوم الجميل.',
         sections: [
           {
-            h2: 'كم خرجة مدرسية تنظّمها المدرسة؟',
-            body: ['تنظّم مدرسة الأنوار ثلاث خرجات في السنة: جهوية ووطنية ودولية. تتيح كل خرجة للتلاميذ اكتشاف مكان جديد والتعلّم بطريقة مختلفة وصنع ذكريات مع زملائهم وأساتذتهم.'],
+            h2: 'كيف مرّ يوم النزهة في الحديقة؟',
+            body: [
+              'تحت شمس الشتاء الجميلة، جلس الأطفال على أفرشة فوق العشب بحقائبهم وقبعاتهم الحمراء. تقاسموا وجبة خفيفة مع أصدقائهم، ثم انطلقوا للعب: أرجوحات وألعاب نابضية، وخاصة السفينة الكبيرة في الملعب حيث لعب كل واحد دور القبطان.',
+            ],
           },
           {
-            h2: 'ماذا تضيف الخرجات للتلاميذ؟',
-            body: ['تكمّل الخرجة ما يُدرَس في القسم. يلاحظ التلاميذ ويطرحون الأسئلة ويتعلّمون العيش في مجموعة مع احترام القواعد والآخرين.'],
+            h2: 'ماذا يتعلّم الأطفال خلال نزهة في الحديقة؟',
+            body: [
+              'بالنسبة للصغار، ينمّي اللعب الحر في الهواء الطلق التوازن والتناسق والثقة بالنفس. وتعلّمهم مشاركة الوجبة على العشب انتظار الدور وترتيب أغراضهم والاهتمام بالآخرين.',
+              'تكمّل هذه الخرجات ما يعيشه الأطفال في القسم، من خلال الحركة والاكتشاف ومتعة التواجد معاً.',
+            ],
+          },
+          {
+            h2: 'من يرافق الأطفال خلال النزهة؟',
+            body: [
+              'يرافق الفريق التربوي للمدرسة الأطفال طوال اليوم، وتساعد قبعة الأنوار الحمراء على التعرّف على كل طفل في المجموعة. وتشكر المدرسة فريقها على هذه اللحظة الجميلة.',
+            ],
           },
         ],
-        faq: [{ question: 'هل الخرجات جزء من الحياة المدرسية في الأنوار؟', answer: 'نعم، تُنظَّم ثلاث خرجات كل سنة: جهوية ووطنية ودولية.' }],
+        faq: [
+          {
+            question: 'هل تنظّم المدرسة خرجات للأطفال الصغار؟',
+            answer: 'نعم. يستفيد الأطفال من خرجات في الهواء الطلق مثل هذا اليوم في الحديقة، بتأطير من الفريق التربوي.',
+          },
+          {
+            question: 'كم خرجة تنظّمها المدرسة في السنة؟',
+            answer: 'ثلاث خرجات في السنة: جهوية ووطنية ودولية، إضافة إلى خرجات قريبة.',
+          },
+          {
+            question: 'كيف أسجّل طفلي في مدرسة الأنوار؟',
+            answer: 'التسجيل للموسم 2026-2027 مفتوح، وكل الخطوات في صفحة التسجيل على الموقع.',
+          },
+        ],
       },
       en: {
-        title: 'Les Lumières school trip in pictures | Tangier',
-        description: 'In pictures: a school trip with pupils of Groupe Scolaire Les Lumières, a trilingual private school in Tangier. Three trips are organised every year.',
-        h1: 'Les Lumières school trip: memories in pictures',
-        intro: 'Discovering, learning and sharing outside the classroom: here are a few pictures from a school trip with pupils of Groupe Scolaire Les Lumières in Tangier.',
+        title: 'Les Lumières children’s park outing | Tangier',
+        description:
+          'In pictures: a picnic, swings and adventures on the playground ship for the children of Groupe Scolaire Les Lumières in Tangier.',
+        h1: 'A day at the park for Les Lumières children',
+        intro:
+          'On 12 December 2026, children of Groupe Scolaire Les Lumières, a trilingual private school in Tangier, spent a day at the park: outdoor play, a snack on the grass and adventures on board the playground ship. The six pictures posted on Instagram tell the story of this lovely day.',
         sections: [
           {
-            h2: 'How many school trips does the school organise?',
-            body: ['Les Lumières organises three trips a year: a regional, a national and an international one. Each trip lets pupils discover a new place, learn differently and make memories with classmates and teachers.'],
+            h2: 'How did the day at the park go?',
+            body: [
+              'Under a bright winter sun, the children settled on mats on the grass with their bags and red caps. They shared a snack with friends, then went off to play: swings, spring riders and, above all, the big playground ship, where everyone got to be captain.',
+            ],
           },
           {
-            h2: 'What do trips bring to pupils?',
-            body: ['A trip builds on what is taught in class. Pupils observe, ask questions and learn to live as a group, respecting rules and others.'],
+            h2: 'What do children learn on a park outing?',
+            body: [
+              'For the youngest, free outdoor play builds balance, coordination and self-confidence. Sharing a snack on the grass also teaches them to wait their turn, tidy their things and look after others.',
+              'These outings extend what children experience in class, through movement, discovery and the joy of being together.',
+            ],
+          },
+          {
+            h2: 'Who looks after the children on the outing?',
+            body: [
+              'The school’s teaching team stays with the children all day, and the red Les Lumières cap helps spot every child in the group. The school thanks its team for this lovely moment.',
+            ],
           },
         ],
-        faq: [{ question: 'Are trips part of school life at Les Lumières?', answer: 'Yes, three trips are organised every year: regional, national and international.' }],
+        faq: [
+          {
+            question: 'Does the school organise outings for younger children?',
+            answer: 'Yes. Children enjoy outdoor outings like this day at the park, supervised by the teaching team.',
+          },
+          {
+            question: 'How many trips does the school organise each year?',
+            answer: 'Three trips a year: a regional, a national and an international one, plus local outings.',
+          },
+          {
+            question: 'How do I enrol my child at Les Lumières?',
+            answer: 'Admissions for 2026-2027 are open. Every step is on the site’s Admissions page.',
+          },
+        ],
       },
     },
   },
