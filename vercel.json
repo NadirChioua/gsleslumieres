@@ -4,123 +4,123 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/mot-du-president",
-      "destination": "/mot-du-directeur",
+      "source": "/mot-du-president/",
+      "destination": "/mot-du-directeur/",
       "permanent": true
     },
     {
-      "source": "/activites-parascolaire",
-      "destination": "/activites-parascolaires",
+      "source": "/activites-parascolaire/",
+      "destination": "/activites-parascolaires/",
       "permanent": true
     },
     {
-      "source": "/structure-pedagogique-maternelle",
-      "destination": "/maternelle-tanger",
+      "source": "/structure-pedagogique-maternelle/",
+      "destination": "/maternelle-tanger/",
       "permanent": true
     },
     {
-      "source": "/structure-pedagogique-primaire",
-      "destination": "/primaire-prive-tanger",
+      "source": "/structure-pedagogique-primaire/",
+      "destination": "/primaire-prive-tanger/",
       "permanent": true
     },
     {
-      "source": "/structure-pedagogique-college-2",
-      "destination": "/college-prive-tanger",
+      "source": "/structure-pedagogique-college-2/",
+      "destination": "/college-prive-tanger/",
       "permanent": true
     },
     {
-      "source": "/structure-pedagogique-lycee",
-      "destination": "/lycee-prive-tanger",
+      "source": "/structure-pedagogique-lycee/",
+      "destination": "/lycee-prive-tanger/",
       "permanent": true
     },
     {
-      "source": "/la-cantine",
-      "destination": "/cantine",
+      "source": "/la-cantine/",
+      "destination": "/cantine/",
       "permanent": true
     },
     {
-      "source": "/inscription",
-      "destination": "/inscription-ecole-tanger",
+      "source": "/inscription/",
+      "destination": "/inscription-ecole-tanger/",
       "permanent": true
     },
     {
-      "source": "/presentation",
-      "destination": "/qui-sommes-nous",
+      "source": "/presentation/",
+      "destination": "/qui-sommes-nous/",
       "permanent": true
     },
     {
-      "source": "/galerie-photos",
-      "destination": "/galerie",
+      "source": "/galerie-photos/",
+      "destination": "/galerie/",
       "permanent": true
     },
     {
-      "source": "/galerie-maternelle",
-      "destination": "/galerie",
+      "source": "/galerie-maternelle/",
+      "destination": "/galerie/",
       "permanent": true
     },
     {
-      "source": "/galerie-primaire",
-      "destination": "/galerie",
+      "source": "/galerie-primaire/",
+      "destination": "/galerie/",
       "permanent": true
     },
     {
-      "source": "/galerie-college",
-      "destination": "/galerie",
+      "source": "/galerie-college/",
+      "destination": "/galerie/",
       "permanent": true
     },
     {
-      "source": "/galerie-lycee",
-      "destination": "/galerie",
+      "source": "/galerie-lycee/",
+      "destination": "/galerie/",
       "permanent": true
     },
     {
-      "source": "/vie-scolaire",
-      "destination": "/activites-parascolaires",
+      "source": "/vie-scolaire/",
+      "destination": "/activites-parascolaires/",
       "permanent": true
     },
     {
-      "source": "/les-tice",
-      "destination": "/pourquoi-les-lumieres",
+      "source": "/les-tice/",
+      "destination": "/pourquoi-les-lumieres/",
       "permanent": true
     },
     {
-      "source": "/evenement-programme",
-      "destination": "/actualites",
+      "source": "/evenement-programme/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/calendrier-vacances",
-      "destination": "/actualites",
+      "source": "/calendrier-vacances/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/author/:path*",
+      "source": "/author/:path*/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/tag/:path*",
-      "destination": "/actualites",
+      "source": "/tag/:path*/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/category/:path*",
-      "destination": "/actualites",
+      "source": "/category/:path*/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/event",
-      "destination": "/actualites",
+      "source": "/event/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/event/:path*",
-      "destination": "/actualites",
+      "source": "/event/:path*/",
+      "destination": "/actualites/",
       "permanent": true
     },
     {
-      "source": "/type/:path*",
-      "destination": "/galerie",
+      "source": "/type/:path*/",
+      "destination": "/galerie/",
       "permanent": true
     }
   ]
