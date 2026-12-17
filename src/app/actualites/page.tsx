@@ -10,6 +10,7 @@ import MediaVideo from '@/components/shared/MediaVideo';
 import { SCHOOL_MEDIA } from '@/lib/media';
 import { SCHOOL_IMAGES } from '@/lib/school-images';
 import { LOCALE } from '@/lib/locale';
+import { listedPosts, postHref, postText } from '@/lib/posts';
 
 export const metadata = buildMetadata({
   title: 'Actualités et Événements | Les Lumières Tanger',
@@ -96,8 +97,12 @@ function DateBadge({ date, invert = false }: { date: string; invert?: boolean })
   );
 }
 
+const IG_HEADING = { fr: 'Nos dernières publications', ar: 'آخر منشوراتنا', en: 'Our latest posts' }[LOCALE];
+const IG_READ = { fr: 'Lire l’article', ar: 'اقرأ المقال', en: 'Read the article' }[LOCALE];
+
 export default function ActualitesPage() {
   const [featured, ...rest] = articles;
+  const posts = listedPosts();
 
   return (
     <>
@@ -163,6 +168,39 @@ export default function ActualitesPage() {
               </div>
             </article>
           </ScrollReveal>
+
+          {posts.length ? (
+            <section className="mt-10" aria-labelledby="ig-posts">
+              <h2 id="ig-posts" className="font-heading text-3xl font-normal text-primary-800">
+                {IG_HEADING}
+              </h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => {
+                  const t = postText(post);
+                  return (
+                    <article key={post.slug} className="group overflow-hidden rounded-lg border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                      <Link href={postHref(post.slug)} className="block">
+                        <div className="relative aspect-[4/3] overflow-hidden">
+                          <Image src={post.cover.src} alt={post.cover.alt[LOCALE]} fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                          {post.type === 'reel' ? (
+                            <PlayCircle className="absolute bottom-3 left-3 h-8 w-8 text-white drop-shadow" aria-hidden="true" />
+                          ) : null}
+                        </div>
+                        <div className="p-5">
+                          <DateBadge date={post.date} invert />
+                          <h3 className="mt-4 font-heading text-2xl font-normal leading-tight text-primary-800">{t.h1}</h3>
+                          <p className="mt-2 line-clamp-3 text-sm text-ink/70">{t.intro}</p>
+                          <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-gold-700">
+                            {IG_READ} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {rest.map((article, index) => (

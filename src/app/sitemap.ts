@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
 import { languageAlternates } from '@/lib/locale';
+import { listedPosts, IS_PRODUCTION, postPath } from '@/lib/posts';
 
 export const dynamic = 'force-static';
 
@@ -32,8 +33,15 @@ const PAGES: Entry[] = [
 // language alternates so search engines treat them as translations, not duplicates.
 const LOCALE_PREFIXES = ['', '/en', '/ar'];
 
+// Instagram posts turned into article pages (drafts stay out of the production sitemap).
+const POSTS = listedPosts().filter((p) => !(p.draft && IS_PRODUCTION));
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.flatMap((p) => {
+  const pages = [
+    ...PAGES.map((p) => ({ ...p, lastModified: undefined as string | undefined })),
+    ...POSTS.map((p) => ({ path: postPath(p.slug), priority: 0.6, changefreq: 'monthly' as const, lastModified: p.date })),
+  ];
+  return pages.flatMap((p) => {
     const suffix = p.path === '/' ? '/' : `${p.path}/`;
     const alternates = Object.fromEntries(
       Object.entries(languageAlternates(p.path)).map(([lang, href]) => [lang, `${SITE_URL}${href}`])
@@ -41,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return LOCALE_PREFIXES.map((prefix) => ({
       url: `${SITE_URL}${prefix}${suffix}`,
       changeFrequency: p.changefreq,
+      ...(p.lastModified ? { lastModified: p.lastModified } : {}),
       priority: prefix ? Math.round(p.priority * 0.9 * 10) / 10 : p.priority,
       alternates: { languages: alternates },
     }));
