@@ -8,7 +8,9 @@ import CTASection from '@/components/shared/CTASection';
 import JsonLd from '@/components/seo/JsonLd';
 import { faqSchema } from '@/lib/schema';
 import { LOCALE, localizedPath } from '@/lib/locale';
-import { INSTAGRAM_POSTS, type PostImage } from '@/content/instagram-posts';
+import { INSTAGRAM_POSTS } from '@/content/instagram-posts';
+import ReelPlayer from '@/components/posts/ReelPlayer';
+import CarouselGallery from '@/components/posts/CarouselGallery';
 import { IS_PRODUCTION, listedPosts, postHref, postPath, postSchema, postText } from '@/lib/posts';
 
 export const dynamicParams = false;
@@ -18,9 +20,9 @@ export function generateStaticParams() {
 }
 
 const UI = {
-  fr: { news: 'Actualités', onIg: 'Voir la publication sur Instagram', related: 'À découvrir aussi', faq: 'Questions fréquentes', more: 'Autres actualités', video: 'Vidéo' },
-  ar: { news: 'المستجدات', onIg: 'شاهد المنشور على إنستغرام', related: 'اكتشف أيضاً', faq: 'أسئلة شائعة', more: 'مستجدات أخرى', video: 'فيديو' },
-  en: { news: 'News', onIg: 'See the post on Instagram', related: 'Discover more', faq: 'Frequently asked questions', more: 'More news', video: 'Video' },
+  fr: { news: 'Actualités', onIg: 'Voir la publication sur Instagram', related: 'À découvrir aussi', faq: 'Questions fréquentes', more: 'Autres actualités', video: 'Vidéo', prev: 'Image précédente', next: 'Image suivante' },
+  ar: { news: 'المستجدات', onIg: 'شاهد المنشور على إنستغرام', related: 'اكتشف أيضاً', faq: 'أسئلة شائعة', more: 'مستجدات أخرى', video: 'فيديو', prev: 'الصورة السابقة', next: 'الصورة التالية' },
+  en: { news: 'News', onIg: 'See the post on Instagram', related: 'Discover more', faq: 'Frequently asked questions', more: 'More news', video: 'Video', prev: 'Previous image', next: 'Next image' },
 }[LOCALE];
 
 const DATE_LOCALE = LOCALE === 'ar' ? 'ar-MA' : LOCALE === 'en' ? 'en-GB' : 'fr-MA';
@@ -41,23 +43,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: { ...base.openGraph, type: 'article', publishedTime: post.date },
     ...(post.draft && IS_PRODUCTION ? { robots: { index: false, follow: true } } : {}),
   };
-}
-
-function Picture({ img, sizes, priority = false }: { img: PostImage; sizes: string; priority?: boolean }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={img.src}
-      srcSet={img.src640 ? `${img.src640} 640w, ${img.src} ${img.width}w` : undefined}
-      sizes={img.src640 ? sizes : undefined}
-      width={img.width}
-      height={img.height}
-      alt={img.alt[LOCALE]}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      className="h-full w-full rounded-lg object-cover"
-    />
-  );
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -85,24 +70,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <h1 className="mt-3 font-heading text-4xl font-normal leading-tight text-primary-800 md:text-5xl">{t.h1}</h1>
           <div className="mt-6">
             {post.type === 'reel' && post.video ? (
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster={post.video.poster}
-                width={post.video.width}
-                height={post.video.height}
-                aria-label={`${UI.video} : ${t.h1}`}
-                className={`mx-auto w-full rounded-lg bg-black ${post.video.height > post.video.width ? 'max-w-sm' : ''}`}
-              >
-                <source src={post.video.src} type="video/mp4" />
-              </video>
+              <ReelPlayer video={post.video} label={`${UI.video} : ${t.h1}`} />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {(post.images?.length ? post.images : [post.cover]).map((img, i) => (
-                  <Picture key={img.src} img={img} sizes="(max-width:640px) 100vw, 384px" priority={i === 0} />
-                ))}
-              </div>
+              <CarouselGallery images={post.images?.length ? post.images : [post.cover]} lang={LOCALE} labels={{ prev: UI.prev, next: UI.next }} />
             )}
           </div>
 

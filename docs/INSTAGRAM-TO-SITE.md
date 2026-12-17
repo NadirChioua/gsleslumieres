@@ -16,6 +16,13 @@ because Instagram can't be read from the cloud and the school account isn't conn
 6. After deploy: check the 3 URLs return 200, the page is in `/sitemap.xml`, then request indexing
    in Search Console (FR URL first).
 
+## Display (self-hosted, no Instagram embed)
+- Post page: Reel = poster + play button, the MP4 loads only on click; Carousel = all slides,
+  swipeable (CSS scroll-snap), first slide eager, others lazy. "Voir sur Instagram" link kept.
+- Home (after "La vie scolaire") and Actualités: grid of the latest posts, covers only (640w, lazy).
+- Why not embeds: Instagram's embed.js is heavy, slows LCP, gives Google no indexable media,
+  and breaks if the post is removed.
+
 ## School rules
 - Use only the media already published on Instagram. No AI edits, no retouching, never on children.
 - Faces: only media the school already published (permission per folder). If unsure, ask.

@@ -11,6 +11,7 @@ import AdmissionsSection from '@/components/home/AdmissionsSection';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import ActivitiesGallery from '@/components/home/ActivitiesGallery';
 import VideoSection from '@/components/home/VideoSection';
+import LatestPostsSection from '@/components/home/LatestPostsSection';
 import CTASection from '@/components/shared/CTASection';
 import JsonLd from '@/components/seo/JsonLd';
 import { webPageSchema } from '@/lib/schema';
@@ -37,6 +38,7 @@ export default function HomePage() {
       <AdmissionsSection />
       <TestimonialsCarousel />
       <ActivitiesGallery />
+      <LatestPostsSection />
       <VideoSection />
       <CTASection />
     </>
