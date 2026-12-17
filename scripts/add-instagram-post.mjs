@@ -5,7 +5,7 @@
 // <folder> holds the published post's files, in Instagram order (01.jpg, 02.jpg… or reel.mp4).
 // Output:
 //   public/images/posts/<slug>/NN.webp (1080w) + NN-640.webp (640w)    ← carousel images
-//   public/video/posts/<slug>.mp4 (720p H.264, faststart) + poster.webp  ← reel
+//   public/video/optimized/post-<slug>.mp4 (720p H.264, faststart) + poster.webp  ← reel
 // Metadata (EXIF, GPS) is stripped. The script prints the `cover` / `images` / `video`
 // fields to paste into src/content/instagram-posts.ts (then fill alt texts and `text`).
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ if (!slug || !media || !/^[a-z0-9-]+$/.test(slug)) {
 }
 
 const imgDir = path.join('public/images/posts', slug);
-const vidDir = 'public/video/posts';
+const vidDir = 'public/video/optimized'; // only *.mp4 directly in this folder is tracked by git
 fs.mkdirSync(imgDir, { recursive: true });
 
 const files = fs.readdirSync(media).filter((f) => !f.startsWith('.')).sort();
@@ -51,7 +51,7 @@ for (const f of files) {
     images.push(await webp(full, path.join(imgDir, String(n).padStart(2, '0'))));
   } else if (['.mp4', '.mov', '.m4v'].includes(ext) && !video) {
     fs.mkdirSync(vidDir, { recursive: true });
-    const out = path.join(vidDir, `${slug}.mp4`);
+    const out = path.join(vidDir, `post-${slug}.mp4`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', full, '-map_metadata', '-1',
       '-vf', "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p',

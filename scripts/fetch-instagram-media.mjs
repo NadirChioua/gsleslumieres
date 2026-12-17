@@ -9,7 +9,7 @@
 //   "video": "https://…cdninstagram.com/….mp4", "poster": "https://…jpg", // reel
 //   "mute": true                                                  // reel with Instagram library music
 // }
-// Output: public/images/posts/<slug>/…, public/video/posts/<slug>.mp4 and
+// Output: public/images/posts/<slug>/…, public/video/optimized/post-<slug>.mp4 and
 // content/instagram-import/<shortCode>.media.json (the cover/images/video fields for instagram-posts.ts).
 import fs from 'node:fs';
 import path from 'node:path';

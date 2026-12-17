@@ -9,6 +9,8 @@ on:
       - main
     paths:
       - 'content/instagram-import/*.json'
+      - 'scripts/fetch-instagram-media.mjs'
+      - 'scripts/add-instagram-post.mjs'
 
 permissions:
   contents: write
@@ -36,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add public/images/posts public/video/posts content/instagram-import
+          git add public/images/posts public/video/optimized content/instagram-import
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Instagram media: prepare new posts"
           git push
