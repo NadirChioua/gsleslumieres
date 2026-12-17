@@ -1,6 +1,6 @@
 // Prepare the media of one Instagram post for the site (no AI, no retouching: resize + compress only).
 //
-//   node scripts/add-instagram-post.mjs --slug <slug> --media <folder>
+//   node scripts/add-instagram-post.mjs --slug <slug> --media <folder> [--poster <cover.jpg>] [--mute 1]
 //
 // <folder> holds the published post's files, in Instagram order (01.jpg, 02.jpg… or reel.mp4).
 // Output:
@@ -17,6 +17,10 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, v, i, a) => (v.startsWith('--') ? [...acc, [v.slice(2), a[i + 1]]] : acc), [])
 );
 const { slug, media } = args;
+// --poster <image>: use the Reel's own cover (Instagram thumbnail) instead of a frame at 1s.
+// --mute 1: drop the audio track (Reels using Instagram's music library: that licence covers Instagram only).
+const posterFile = args.poster;
+const mute = args.mute === '1';
 if (!slug || !media || !/^[a-z0-9-]+$/.test(slug)) {
   console.error('Usage: node scripts/add-instagram-post.mjs --slug <a-z0-9-> --media <folder>');
   process.exit(1);
@@ -51,13 +55,13 @@ for (const f of files) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', full, '-map_metadata', '-1',
       '-vf', "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'",
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out]);
+      ...(mute ? ['-an'] : ['-c:a', 'aac', '-b:a', '128k']), '-movflags', '+faststart', out]);
     const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
       '-show_entries', 'stream=width,height:format=duration', '-of', 'json', out]).toString());
     const frame = path.join(imgDir, 'poster-frame.png');
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1', '-i', out, '-frames:v', '1', frame]);
-    const poster = await webp(frame, path.join(imgDir, 'poster'));
-    fs.rmSync(frame);
+    if (!posterFile) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1', '-i', out, '-frames:v', '1', frame]);
+    const poster = await webp(posterFile || frame, path.join(imgDir, 'poster'));
+    if (!posterFile) fs.rmSync(frame);
     video = {
       src: '/' + path.relative('public', out).replaceAll('\\', '/'),
       poster: poster.src,

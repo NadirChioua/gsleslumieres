@@ -1,0 +1,42 @@
+name: Instagram media → site
+
+# When a manifest is added in content/instagram-import/ on a preview branch, download the post's
+# media from Instagram's CDN, convert it (WebP 1080/640, 720p MP4, metadata stripped) and commit
+# it back to that same branch. Never runs on main: the live site changes only by a reviewed merge.
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - 'content/instagram-import/*.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-media-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg and sharp
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-save --no-audit --no-fund sharp@0.33
+      - name: Download and convert
+        run: node scripts/fetch-instagram-media.mjs
+      - name: Commit media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add public/images/posts public/video/posts content/instagram-import
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Instagram media: prepare new posts"
+          git push
