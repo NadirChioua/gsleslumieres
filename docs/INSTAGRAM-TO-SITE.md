@@ -5,6 +5,19 @@ Every Reel or Carousel the school publishes on Instagram becomes an article page
 Trigger: Nadir says the post is live and sends the link (+ the media files or a Drive folder,
 because Instagram can't be read from the cloud and the school account isn't connected to any tool).
 
+## Getting the media
+- **Preferred, once the Apify connector is connected** (through the connector only, never an API key from chat,
+  files or memory): actor `apify/instagram-scraper` (or instagram-post-scraper / instagram-reel-scraper) on the
+  school's own account, newest first. Items give type (Video / Sidecar / Image), shortCode, url, caption, hashtags,
+  timestamp, displayUrl, videoUrl, childPosts (one per slide). Download the media at once (CDN links expire within
+  hours) into a folder named by shortCode, then run step 2.
+- **Until then:** Nadir sends the post link + the original files (or a Drive folder).
+
+## Understanding the post (before writing)
+- Caption first. Reels: transcribe the audio (whisper) and look at a few key frames.
+  Carousels: read every slide (OCR when a slide has text).
+- Page text 300-700 words, only from the caption, the transcript/slides and real school facts.
+
 ## Steps (≈10 min per post)
 1. Put the post's original files in a folder, in Instagram order (01.jpg, 02.jpg… or the reel .mp4).
 2. `node scripts/add-instagram-post.mjs --slug <slug> --media <folder>` → WebP 1080/640, 720p MP4 + poster,
