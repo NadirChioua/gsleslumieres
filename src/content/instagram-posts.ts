@@ -54,7 +54,6 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
     slug: 'sortie-en-foret-ecole-les-lumieres-tanger',
     date: '2026-12-14',
     type: 'reel',
-    draft: true,
     instagramUrl: 'https://www.instagram.com/p/Dg75IMLgZfh/',
     cover: {
       src: '/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster.webp',
@@ -235,7 +234,6 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
     slug: 'sortie-au-parc-ecole-les-lumieres-tanger',
     date: '2026-12-12',
     type: 'carousel',
-    draft: true,
     instagramUrl: 'https://www.instagram.com/p/Dg3LEnYgDDp/',
     cover: {
       src: '/images/posts/sortie-au-parc-ecole-les-lumieres-tanger/01.webp',
