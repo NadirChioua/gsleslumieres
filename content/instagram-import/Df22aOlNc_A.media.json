@@ -1,0 +1,20 @@
+{
+  "cover": {
+    "src": "/images/posts/petits-reves-grands-metiers-ecole-les-lumieres-tanger/poster.webp",
+    "src640": "/images/posts/petits-reves-grands-metiers-ecole-les-lumieres-tanger/poster-640.webp",
+    "width": 720,
+    "height": 1280,
+    "alt": {
+      "fr": "TODO",
+      "ar": "TODO",
+      "en": "TODO"
+    }
+  },
+  "video": {
+    "src": "/video/optimized/post-petits-reves-grands-metiers-ecole-les-lumieres-tanger.mp4",
+    "poster": "/images/posts/petits-reves-grands-metiers-ecole-les-lumieres-tanger/poster.webp",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 24
+  }
+}
