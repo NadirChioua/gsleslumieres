@@ -10,6 +10,13 @@ export const isPublished = (p: InstagramPost) => !p.draft || !IS_PRODUCTION;
 export const listedPosts = () =>
   INSTAGRAM_POSTS.filter(isPublished).sort((a, b) => b.date.localeCompare(a.date));
 
+/** Engagement score: likes + 2 × comments (views are left out so Reels and Carousels compare fairly). */
+export const engagementScore = (p: InstagramPost) => (p.engagement ? p.engagement.likes + 2 * p.engagement.comments : 0);
+
+/** Most-engaging published posts, best first (ties: newest first). */
+export const topPosts = (n = 4) =>
+  [...listedPosts()].sort((a, b) => engagementScore(b) - engagementScore(a) || b.date.localeCompare(a.date)).slice(0, n);
+
 export const postPath = (slug: string) => `/actualites/${slug}`;
 export const postHref = (slug: string) => `${localizedPath(postPath(slug))}/`;
 export const postText = (p: InstagramPost) => p.text[LOCALE];

@@ -55,3 +55,10 @@ because Instagram can't be read from the cloud and the school account isn't conn
 - Each page must say something new about this event. No near-copies of other posts.
 - Arabic: Modern Standard Arabic, natural, not a literal translation. Slug in French without accents.
 - Schema is automatic: NewsArticle (+ VideoObject for reels), BreadcrumbList, FAQPage; hreflang FR/AR/EN.
+
+## Featured activities (standing rule, Nadir, 18 Dec 2026)
+- The home page (right after the intro) and /activites-parascolaires always show the 4 most-engaging posts
+  (`FeaturedActivitiesSection`, ranking in `topPosts()` = likes + 2 × comments).
+- Each time posts are pulled with Apify, update `engagement` (likes, comments, views, checkedAt) on every post in
+  `src/content/instagram-posts.ts`, so the ranking stays current. New posts with high engagement enter automatically.
+- Skip a post whose video is published rotated or without usable media; tell Nadir.

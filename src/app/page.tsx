@@ -12,6 +12,7 @@ import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import ActivitiesGallery from '@/components/home/ActivitiesGallery';
 import VideoSection from '@/components/home/VideoSection';
 import LatestPostsSection from '@/components/home/LatestPostsSection';
+import FeaturedActivitiesSection from '@/components/home/FeaturedActivitiesSection';
 import CTASection from '@/components/shared/CTASection';
 import JsonLd from '@/components/seo/JsonLd';
 import { webPageSchema } from '@/lib/schema';
@@ -30,6 +31,7 @@ export default function HomePage() {
       <BrandPromiseStrip />
       <StatsCounter />
       <IntroSection />
+      <FeaturedActivitiesSection />
       <SchoolDatesSection />
       <CyclesGrid />
       <ServicesMatrixSection />
