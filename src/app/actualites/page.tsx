@@ -10,6 +10,8 @@ import MediaVideo from '@/components/shared/MediaVideo';
 import { SCHOOL_MEDIA } from '@/lib/media';
 import { SCHOOL_IMAGES } from '@/lib/school-images';
 import { LOCALE } from '@/lib/locale';
+import { listedPosts } from '@/lib/posts';
+import PostCard from '@/components/posts/PostCard';
 
 export const metadata = buildMetadata({
   title: 'Actualités et Événements | Les Lumières Tanger',
@@ -96,8 +98,11 @@ function DateBadge({ date, invert = false }: { date: string; invert?: boolean })
   );
 }
 
+const IG_HEADING = { fr: 'Nos dernières publications', ar: 'آخر منشوراتنا', en: 'Our latest posts' }[LOCALE];
+
 export default function ActualitesPage() {
   const [featured, ...rest] = articles;
+  const posts = listedPosts();
 
   return (
     <>
@@ -163,6 +168,19 @@ export default function ActualitesPage() {
               </div>
             </article>
           </ScrollReveal>
+
+          {posts.length ? (
+            <section className="mt-10" aria-labelledby="ig-posts">
+              <h2 id="ig-posts" className="font-heading text-3xl font-normal text-primary-800">
+                {IG_HEADING}
+              </h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {rest.map((article, index) => (

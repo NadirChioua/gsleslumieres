@@ -1,0 +1,20 @@
+{
+  "cover": {
+    "src": "/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster.webp",
+    "src640": "/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster-640.webp",
+    "width": 1080,
+    "height": 1920,
+    "alt": {
+      "fr": "TODO",
+      "ar": "TODO",
+      "en": "TODO"
+    }
+  },
+  "video": {
+    "src": "/video/optimized/post-sortie-en-foret-ecole-les-lumieres-tanger.mp4",
+    "poster": "/images/posts/sortie-en-foret-ecole-les-lumieres-tanger/poster.webp",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 18
+  }
+}
