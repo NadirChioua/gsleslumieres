@@ -7,6 +7,7 @@ import SectionTitle from '@/components/shared/SectionTitle';
 import FeatureCard from '@/components/shared/FeatureCard';
 import CTASection from '@/components/shared/CTASection';
 import ScrollReveal from '@/components/shared/ScrollReveal';
+import FeaturedActivitiesSection from '@/components/home/FeaturedActivitiesSection';
 import { SCHOOL_IMAGES } from '@/lib/school-images';
 
 export const metadata = buildMetadata({
@@ -49,6 +50,8 @@ export default function ActivitesPage() {
           </div>
         </div>
       </section>
+
+      <FeaturedActivitiesSection tone="white" />
 
       <section className="section-padding bg-cream">
         <div className="container-page grid items-center gap-10 lg:grid-cols-2">
