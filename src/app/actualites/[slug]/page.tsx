@@ -68,14 +68,18 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {longDate(post.date)}
           </time>
           <h1 className="mt-3 font-heading text-4xl font-normal leading-tight text-primary-800 md:text-5xl">{t.h1}</h1>
-          <div className="mt-6">
-            {post.type === 'reel' && post.video ? (
+          {post.type === 'reel' && post.video ? (
+            <div className="mt-6">
               <ReelPlayer video={post.video} label={`${UI.video} : ${t.h1}`} />
-            ) : (
-              <CarouselGallery images={post.images?.length ? post.images : [post.cover]} lang={LOCALE} labels={{ prev: UI.prev, next: UI.next }} />
-            )}
+            </div>
+          ) : null}
+        </div>
+        {post.type !== 'reel' || !post.video ? (
+          <div className="container-page mt-8 max-w-6xl">
+            <CarouselGallery images={post.images?.length ? post.images : [post.cover]} lang={LOCALE} labels={{ prev: UI.prev, next: UI.next }} />
           </div>
-
+        ) : null}
+        <div className="container-page max-w-3xl">
           <p className="mt-8 text-lg leading-relaxed text-ink/80">{t.intro}</p>
 
           <div className="mt-10 space-y-8">
