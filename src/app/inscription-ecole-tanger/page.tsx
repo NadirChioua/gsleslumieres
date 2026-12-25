@@ -135,7 +135,7 @@ export default function InscriptionPage() {
       <section className="section-padding">
         <div className="container-page">
           <SectionTitle eyebrow="Bon à savoir" title="Questions fréquentes sur l’inscription" />
-          <FAQAccordion items={FAQS.slice(5, 9)} />
+          <FAQAccordion items={FAQS.slice(7, 11)} />
         </div>
       </section>
     </>

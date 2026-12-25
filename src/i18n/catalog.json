@@ -877,7 +877,7 @@
   },
   {
     "id": 119,
-    "fr": "Réponses aux questions fréquentes sur le Groupe Scolaire Les Lumières Tanger : inscriptions, tarifs, transport, programmes, langues, Cambridge, activités.",
+    "fr": "Réponses aux questions fréquentes sur le Groupe Scolaire Les Lumières Tanger : inscriptions, visite, transport, programmes, langues, Cambridge, activités.",
     "files": [
       "src/app/faq/page.tsx"
     ]
@@ -5825,5 +5825,47 @@
     "id": 826,
     "fr": "Note : {{0}} sur 5",
     "files": []
+  },
+  {
+    "id": 827,
+    "fr": "À partir de quel âge votre enfant peut-il entrer en maternelle ?",
+    "files": [
+      "src/lib/faq.ts"
+    ]
+  },
+  {
+    "id": 828,
+    "fr": "La maternelle du Groupe Scolaire Les Lumières accueille les enfants dès 3 ans en Petite Section (PS), puis à 4 ans en Moyenne Section (MS) et à 5 ans en Grande Section (GS). L’arabe est enseigné dès la PS et l’anglais commence en GS, dans une approche inspirée de la pédagogie Montessori.",
+    "files": [
+      "src/lib/faq.ts"
+    ]
+  },
+  {
+    "id": 829,
+    "fr": "Quel baccalauréat préparent les lycéens des Lumières ?",
+    "files": [
+      "src/lib/faq.ts"
+    ]
+  },
+  {
+    "id": 830,
+    "fr": "Le lycée conduit les élèves du Tronc Commun jusqu’au 2ème Bac. Ils choisissent parmi plusieurs filières : Sciences de la Vie et de la Terre (SVT), Physique-Chimie (PC), Sciences Mathématiques, Sciences Économiques et Sciences de Gestion Comptable (SGC), avec des devoirs surveillés réguliers et une préparation intensive aux examens.",
+    "files": [
+      "src/lib/faq.ts"
+    ]
+  },
+  {
+    "id": 831,
+    "fr": "Peut-on visiter l’école avant d’inscrire son enfant ?",
+    "files": [
+      "src/lib/faq.ts"
+    ]
+  },
+  {
+    "id": 832,
+    "fr": "Oui. La visite fait partie du parcours d’inscription : après votre premier contact par WhatsApp ou par le formulaire en ligne, l’équipe vous rappelle, puis vous visitez l’école et rencontrez l’équipe pédagogique avant de finaliser l’inscription. Pour fixer la visite, appelez le 0539 93 90 95 ou écrivez sur WhatsApp au +212 666 63 69 74.",
+    "files": [
+      "src/lib/faq.ts"
+    ]
   }
 ]

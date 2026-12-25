@@ -11,7 +11,7 @@ import { SCHOOL_IMAGES } from '@/lib/school-images';
 export const metadata = buildMetadata({
   title: 'Questions Fréquentes (FAQ) | Les Lumières Tanger',
   description:
-    'Réponses aux questions fréquentes sur le Groupe Scolaire Les Lumières Tanger : inscriptions, tarifs, transport, programmes, langues, Cambridge, activités.',
+    'Réponses aux questions fréquentes sur le Groupe Scolaire Les Lumières Tanger : inscriptions, visite, transport, programmes, langues, Cambridge, activités.',
   path: '/faq',
   keywords: ['FAQ école Tanger', 'inscription école privée Tanger', 'questions école Les Lumières'],
 });

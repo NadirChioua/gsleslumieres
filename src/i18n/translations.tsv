@@ -116,7 +116,7 @@
 116	Write to us	راسلنا
 117	Contact form	استمارة التواصل
 118	Frequently Asked Questions (FAQ) | Les Lumières Tangier	الأسئلة الشائعة | مدارس الأنوار طنجة
-119	Answers to common questions about Les Lumières Tangier: admissions, fees, transport, programmes, languages, Cambridge and activities.	أجوبة عن الأسئلة الشائعة حول الأنوار طنجة: التسجيل والرسوم والنقل والبرامج واللغات وكامبريدج والأنشطة.
+119	Answers to common questions about Les Lumières Tangier: admissions, school visits, transport, programmes, languages, Cambridge and activities.	أجوبة عن الأسئلة الشائعة حول الأنوار طنجة: التسجيل وزيارة المدرسة والنقل والبرامج واللغات وكامبريدج والأنشطة.
 120	Tangier school FAQ	أسئلة شائعة عن مدارس طنجة
 121	private school admissions Tangier	التسجيل بمدرسة خصوصية طنجة
 122	Les Lumières school questions	أسئلة حول مدارس الأنوار
@@ -707,7 +707,7 @@
 707	Enrol my child in middle school	تسجيل طفلي في الإعدادي
 708	Private High School in Tangier — Common Core to Baccalaureate	ثانوي خصوصي بطنجة — من الجذع المشترك إلى الباكالوريا
 709	Private High School in Tangier | Les Lumières	ثانوية خصوصية في طنجة | مدارس الأنوار
-710	Private high school in Tangier. Common Core, first and second Baccalaureate years in science, economics and management. Cambridge Preparation and excellence scholarships.	ثانوي خصوصي بطنجة. الجذع المشترك والأولى والثانية باكالوريا في العلوم والاقتصاد والتدبير. تحضير كامبريدج ومنح التميز.
+710	Private high school in Tangier: Common Core to 2nd-year Baccalaureate in science, economics and management. Cambridge Preparation and excellence scholarships.	ثانوي خصوصي بطنجة. الجذع المشترك والأولى والثانية باكالوريا في العلوم والاقتصاد والتدبير. تحضير كامبريدج ومنح التميز.
 711	From Common Core to the final Baccalaureate year, we prepare each pupil for exams and help them plan their future.	من الجذع المشترك إلى الثانية باكالوريا، نعد كل متعلم للامتحانات ونساعده على بناء مشروع مستقبله.
 712	Les Lumières High School guides pupils from Common Core to the final Baccalaureate year with one goal: every pupil's success. We combine academic expectations, personal support and active guidance towards higher education.	يواكب ثانوي الأنوار المتعلمين من الجذع المشترك إلى الثانية باكالوريا بهدف واحد: نجاح الجميع. نجمع بين المتطلبات الدراسية والمواكبة الفردية والتوجيه الفعال نحو التعليم العالي.
 713	Pupils choose from Life and Earth Sciences, Physics and Chemistry, Mathematical Sciences, Economics and Accounting Management. Each stream includes close monitoring, regular supervised assessments and focused exam preparation.	يختار المتعلمون بين علوم الحياة والأرض والفيزياء والكيمياء والعلوم الرياضية والعلوم الاقتصادية وعلوم التدبير المحاسباتي. تستفيد كل شعبة من تتبع دقيق وفروض محروسة منتظمة وإعداد مكثف للامتحانات.
@@ -824,3 +824,9 @@
 824	Computing (ICT)	المعلوميات (تكنولوجيا المعلومات)
 825	Independence	الاستقلالية
 826	Rating: {{0}} out of 5	التقييم: {{0}} من 5
+827	From what age can your child start preschool?	من أي سن يمكن لطفلكم الالتحاق بالتعليم الأولي؟
+828	The preschool at Groupe Scolaire Les Lumières welcomes children from age 3 in Petite Section (PS), then at 4 in Moyenne Section (MS) and at 5 in Grande Section (GS). Arabic is taught from PS and English starts in GS, in an approach inspired by Montessori teaching.	يستقبل التعليم الأولي بمجموعة مدارس الأنوار الأطفال ابتداءً من 3 سنوات في القسم الصغير، ثم في 4 سنوات في القسم المتوسط، وفي 5 سنوات في القسم الكبير. تُدرَّس العربية منذ القسم الصغير وتبدأ الإنجليزية في القسم الكبير، وفق مقاربة مستوحاة من بيداغوجيا مونتيسوري.
+829	Which Baccalaureate do Les Lumières high school students prepare?	أي باكالوريا يحضّرها تلاميذ الثانوي بمدارس الأنوار؟
+830	The high school takes students from the Common Core to the 2nd-year Baccalaureate. They choose among several streams: Life and Earth Sciences (SVT), Physics-Chemistry (PC), Mathematical Sciences, Economics and Accounting Management (SGC), with regular supervised tests and intensive exam preparation.	يرافق الثانوي التلاميذ من الجذع المشترك إلى الثانية باكالوريا. ويختارون بين عدة مسالك: علوم الحياة والأرض، والعلوم الفيزيائية، والعلوم الرياضية، والعلوم الاقتصادية، وعلوم التدبير المحاسباتي، مع فروض محروسة منتظمة وتحضير مكثف للامتحانات.
+831	Can we visit the school before enrolling our child?	هل يمكن زيارة المدرسة قبل تسجيل الطفل؟
+832	Yes. The visit is part of the admissions process: after your first contact by WhatsApp or the online form, the team calls you back, then you visit the school and meet the teaching team before completing the enrolment. To book a visit, call 0539 93 90 95 or message +212 666 63 69 74 on WhatsApp.	نعم. الزيارة جزء من مسار التسجيل: بعد تواصلكم الأول عبر واتساب أو الاستمارة على الموقع، يتصل بكم الفريق، ثم تزورون المدرسة وتلتقون بالفريق التربوي قبل إتمام التسجيل. لتحديد موعد الزيارة، اتصلوا بالرقم 0539 93 90 95 أو راسلونا على واتساب +212 666 63 69 74.
